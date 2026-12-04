@@ -1,0 +1,43 @@
+# «شفته» iPhone — SwiftUI، يتولّد بـXcodeGen بالسحابة
+name: Seenit
+options:
+  bundleIdPrefix: watch.dawwirli
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ar
+targets:
+  Seenit:
+    type: application
+    platform: iOS
+    sources:
+      - path: Seenit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: watch.dawwirli.seenit
+        PRODUCT_NAME: Seenit
+        MARKETING_VERSION: 1.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "شفته"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.entertainment"
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "حتى تختار صورة لملفّك أو غلافك"
+        INFOPLIST_KEY_NSCameraUsageDescription: "حتى تصوّر صورة لملفّك"
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "حتى تحفظ بطاقة ملفّك بالصور"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+    info:
+      path: Seenit/Info.plist
+      properties:
+        UIUserInterfaceStyle: Dark
+        CFBundleDevelopmentRegion: ar
+        UIAppFonts: [Alexandria-Medium.ttf, Alexandria-ExtraBold.ttf, Alexandria-Black.ttf]
+        CFBundleURLTypes:
+          - CFBundleURLName: watch.dawwirli.seenit
+            CFBundleURLSchemes: [seenit]
+        UILaunchScreen:
+          UIColorName: LaunchBG
