@@ -4,7 +4,9 @@ import SwiftUI
 struct AuthView: View {
     let onIn: () -> Void
     @State private var signup = false
-    @State private var user = "", pass = "", email = ""
+    @State private var user = ""
+    @State private var pass = ""
+    @State private var email = ""
     @State private var busy = false
     @State private var msg: String?
     @State private var posters: [URL] = []
