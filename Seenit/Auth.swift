@@ -14,14 +14,17 @@ struct AuthView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                // شريط بوسترات الرائج
-                HStack(spacing: 8) {
-                    ForEach(0..<4, id: \.self) { i in
-                        Pic(posters.count > i ? posters[i] : nil).frame(width: 118, height: 177).clipShape(RoundedRectangle(cornerRadius: 3))
-                            .rotationEffect(.degrees(Double(i - 2) * 2.5))
-                    }
-                }
-                .frame(maxWidth: .infinity).frame(height: 210).clipped()
+                // شريط بوسترات الرائج — overlay حتى عرضه (496) ما يوسّع الصفحة أكثر من الشاشة
+                Color.clear.frame(maxWidth: .infinity).frame(height: 210)
+                .overlay(
+                    HStack(spacing: 8) {
+                        ForEach(0..<4, id: \.self) { i in
+                            Pic(posters.count > i ? posters[i] : nil).frame(width: 118, height: 177).clipShape(RoundedRectangle(cornerRadius: 3))
+                                .rotationEffect(.degrees(Double(i - 2) * 2.5))
+                        }
+                    }.fixedSize()
+                )
+                .clipped()
                 .overlay(LinearGradient(colors: [C.bg.opacity(0.3), C.bg.opacity(0.6), C.bg], startPoint: .top, endPoint: .bottom))
 
                 VStack(alignment: .leading, spacing: 14) {
